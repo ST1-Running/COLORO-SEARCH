@@ -1,44 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>COLORO SEARCH APP</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body {
-    background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #2d2d2d);
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
+  :root{
+    --accent:#ef4444;
+    --bg-1:#0a0a0a;
+    --bg-2:#1a1a1a;
+    --bg-3:#2d2d2d;
   }
-  ::-webkit-scrollbar {
-    width: 8px;
+
+  body{
+    background: linear-gradient(135deg,var(--bg-1),var(--bg-2),var(--bg-3));
+    min-height:100vh;
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   }
-  ::-webkit-scrollbar-thumb {
-    background: #444;
-    border-radius: 20px;
+
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-thumb{ background:#444; border-radius:20px; }
+
+  .shimmer {
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(90deg,#111 25%, #1b1b1b 50%, #111 75%);
+    background-size:200% 100%;
+    animation: shimmer 1.6s linear infinite;
   }
+  @keyframes shimmer {
+    0% { background-position:200% 0; }
+    100% { background-position:-200% 0; }
+  }
+
+  .modal-backdrop { transition: opacity .22s ease; }
+  .modal-card { transform-origin:center center; transition: transform .22s cubic-bezier(.2,.9,.3,1), opacity .18s ease; }
+
+  .admin-btn { transition: transform .18s ease, box-shadow .18s ease; }
+  .admin-btn:active { transform: translateY(1px) scale(.995); }
+  .admin-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 30px rgba(239,68,68,.12); }
+
+  .tooltip { position:relative; display:inline-block; }
+  .tooltip .tip {
+    position:absolute; top:-36px; right:0; background:#111; color:#fff; padding:6px 8px; border-radius:6px;
+    font-size:12px; opacity:0; transform:translateY(6px); transition:opacity .18s ease, transform .18s ease;
+    pointer-events:none; white-space:nowrap; box-shadow:0 6px 18px rgba(0,0,0,.5);
+  }
+  .tooltip.show .tip { opacity:1; transform:translateY(0); }
+
+  input:focus, select:focus { box-shadow: 0 0 0 6px rgba(239,68,68,0.06); }
+
+  .header-underline {
+    height:4px; width:0; background:linear-gradient(90deg,var(--accent),#ff7b7b);
+    transition: width .5s cubic-bezier(.2,.9,.3,1); border-radius:999px; margin:0 auto;
+  }
+  .header-underline.active { width:160px; }
+
+  .copyCode { transition: transform .12s ease, background .12s ease; }
+  .copyCode:active { transform: translateY(1px); }
+
+  .last-updated { font-size:13px; color:#9ca3af; }
+
+  @media (max-width:640px){ .admin-btn { padding:8px 12px; } }
 </style>
 </head>
-<body class="text-white p-6 relative">
+<body class="text-white p-6">
 
 <div class="max-w-7xl mx-auto relative">
 
-  <!-- HEADER (relative container so admin button can be placed top-right) -->
-  <div class="text-center mb-10 relative">
-    <h1 class="text-5xl font-black mb-4 text-white">
-      COLORO SEARCH SYSTEM
-    </h1>
-    <div class="w-32 h-1 bg-red-600 mx-auto mb-6"></div>
-    <p class="text-gray-400 text-lg">
-      v1.0
-    </p>
+  <!-- HEADER -->
+  <div class="relative mb-8">
+    <div class="text-center">
+      <h1 id="appTitle" class="text-4xl md:text-5xl font-extrabold mb-3">COLORO SEARCH APP</h1>
+      <div id="underline" class="header-underline"></div>
+      <p class="text-gray-400 mt-3">v1.1</p>
+    </div>
 
     <!-- ADMIN LOGIN BUTTON (top-right) -->
-    <div class="absolute right-0 top-0 mt-6 mr-6">
+    <div class="absolute right-0 top-0 mt-4 mr-4">
       <button
+        id="adminBtn"
         onclick="openLoginModal()"
-        class="bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2 rounded-lg shadow-lg transition-all"
+        class="admin-btn bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-lg shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-red-500"
         aria-label="Admin Login"
       >
         Admin Login
@@ -47,39 +91,45 @@
   </div>
 
   <!-- SEARCH BAR -->
-  <div class="grid md:grid-cols-2 gap-6 mb-8">
+  <div class="grid md:grid-cols-2 gap-6 mb-4">
 
     <!-- SEARCH -->
-    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 shadow-lg">
-      <label class="block text-red-500 font-bold text-lg mb-3">
-        Search COLORO Name or Code
-      </label>
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="Example: BLUE or 123456 or 123-45-67"
-        class="w-full bg-black border border-gray-600 rounded-md px-5 py-4 outline-none focus:ring-2 focus:ring-red-600 text-white"
-      />
+    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 shadow-lg transform transition-all hover:scale-[1.01]">
+      <label class="block text-red-500 font-bold text-lg mb-3">Search COLORO Name or Code</label>
+      <div class="relative">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Example: BLUE or 123456 or 123-45-67"
+          class="w-full bg-black border border-gray-600 rounded-md px-5 py-4 outline-none text-white"
+          autocomplete="off"
+        />
+        <button id="clearSearch" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hidden" aria-label="Clear search">
+          ✕
+        </button>
+      </div>
+      <p id="searchHint" class="text-gray-500 mt-3 text-sm">Type a name or code.</p>
     </div>
 
-    <!-- SEASON FILTER -->
-    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 shadow-lg">
-      <label class="block text-red-500 font-bold text-lg mb-3">
-        Filter by Season
-      </label>
-      <select
-        id="seasonFilter"
-        class="w-full bg-black border border-gray-600 rounded-md px-5 py-4 outline-none focus:ring-2 focus:ring-red-600 text-white"
-      >
-        <option value="">All Season</option>
-      </select>
+    <!-- SEASON FILTER + LAST UPDATED -->
+    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 shadow-lg transform transition-all hover:scale-[1.01] flex flex-col justify-between">
+      <div>
+        <label class="block text-red-500 font-bold text-lg mb-3">Filter by Season</label>
+        <select id="seasonFilter" class="w-full bg-black border border-gray-600 rounded-md px-5 py-4 outline-none text-white">
+          <option value="">All Season</option>
+        </select>
+        <div class="mt-3 text-sm text-gray-500">Select a season to narrow results.</div>
+      </div>
+      <div class="mt-4 text-right">
+        <div class="last-updated" id="lastUpdated">Last updated: —</div>
+      </div>
     </div>
 
   </div>
 
   <!-- TABLE -->
   <div class="bg-gray-900 border border-gray-700 rounded-2xl overflow-hidden shadow-lg">
-    <div class="overflow-auto max-h-[700px]">
+    <div class="overflow-auto max-h-[640px]">
       <table class="w-full">
         <thead class="bg-black sticky top-0">
           <tr>
@@ -87,11 +137,12 @@
             <th class="text-left px-6 py-4 text-red-500">COLORO NAME</th>
             <th class="text-left px-6 py-4 text-red-500">COLORO CODE</th>
             <th class="text-left px-6 py-4 text-red-500">SEASON</th>
+            <th class="text-left px-6 py-4 text-red-500">NAMA PEMINJAM</th>
           </tr>
         </thead>
         <tbody id="tableBody">
           <tr>
-            <td colspan="4" class="text-center py-10 text-gray-400">
+            <td colspan="5" class="text-center py-10 text-gray-400 shimmer">
               Loading database...
             </td>
           </tr>
@@ -103,248 +154,402 @@
 </div>
 
 <!-- LOGIN MODAL -->
-<div id="loginModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
-  <div class="bg-gray-900 border border-gray-700 rounded-2xl p-8 w-96 shadow-lg mx-4">
-    <h2 class="text-2xl font-bold text-red-500 mb-6 text-center">Admin Login</h2>
+<div id="loginModal" class="fixed inset-0 bg-black/70 hidden modal-backdrop z-50 items-center justify-center">
+  <div class="modal-card bg-gray-900 border border-gray-700 rounded-2xl p-6 w-96 mx-4">
+    <h2 class="text-2xl font-bold text-red-500 mb-4 text-center">Admin Login</h2>
 
-    <label class="block text-gray-400 mb-2">Username</label>
-    <input type="text" id="adminUser" class="w-full mb-4 px-4 py-3 bg-black border border-gray-600 rounded-md text-white outline-none focus:ring-2 focus:ring-red-600" autocomplete="username"/>
+    <form id="loginForm" onsubmit="return false;">
+      <label class="block text-gray-400 mb-2">Username</label>
+      <input type="text" id="adminUser" class="w-full mb-3 px-4 py-3 bg-black border border-gray-600 rounded-md text-white outline-none" autocomplete="username" />
 
-    <label class="block text-gray-400 mb-2">Password</label>
-    <input type="password" id="adminPass" class="w-full mb-6 px-4 py-3 bg-black border border-gray-600 rounded-md text-white outline-none focus:ring-2 focus:ring-red-600" autocomplete="current-password"/>
+      <label class="block text-gray-400 mb-2">Password</label>
+      <input type="password" id="adminPass" class="w-full mb-4 px-4 py-3 bg-black border border-gray-600 rounded-md text-white outline-none" autocomplete="current-password" />
 
-    <div class="flex justify-between">
-      <button onclick="closeLoginModal()" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-md">Cancel</button>
-      <button onclick="checkLogin()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md">Login</button>
-    </div>
+      <div class="flex justify-between items-center">
+        <button type="button" onclick="closeLoginModal()" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-md">Cancel</button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="checkLogin()" id="loginBtn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md">Login</button>
+        </div>
+      </div>
+    </form>
   </div>
 </div>
 
 <script>
-  let excelData = [];
+/* -------------------------
+   Configuration
+   ------------------------- */
+const SHEET_ID = '1jGFnDTAKKexeODhLQ8zNbEw_iaz48xy5o0jB2GzTCLk';
+const SHEET_NAME = 'All Season';
+const SHEET_EDIT_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit?usp=sharing`;
 
-  const tableBody = document.getElementById('tableBody');
-  const searchInput = document.getElementById('searchInput');
-  const seasonFilter = document.getElementById('seasonFilter');
-  const loginModal = document.getElementById('loginModal');
+/* -------------------------
+   State + DOM refs
+   ------------------------- */
+let excelData = [];
+let lastRawResponseHash = null;
 
-  // HANDLE GOOGLE DATA
-  function handleData(response) {
-    const rows = response.table.rows || [];
+const tableBody = document.getElementById('tableBody');
+const searchInput = document.getElementById('searchInput');
+const seasonFilter = document.getElementById('seasonFilter');
+const loginModal = document.getElementById('loginModal');
+const underline = document.getElementById('underline');
+const clearBtn = document.getElementById('clearSearch');
+const loginForm = document.getElementById('loginForm');
+const adminUser = document.getElementById('adminUser');
+const adminPass = document.getElementById('adminPass');
+const loginBtn = document.getElementById('loginBtn');
+const lastUpdatedEl = document.getElementById('lastUpdated');
+
+/* -------------------------
+   UI helpers
+   ------------------------- */
+function escapeHtml(str){
+  return String(str||'').replace(/[&<>"'`=\/]/g, function(s){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','/':'&#x2F;','`':'&#x60;','=':'&#x3D;'})[s];
+  });
+}
+function setLastUpdated(date = new Date()){
+  lastUpdatedEl.textContent = `Last updated: ${date.toLocaleString()}`;
+}
+
+/* -------------------------
+   Google Sheet loader (script tag approach with responseHandler)
+   - We append a script tag with a unique timestamp to force reload.
+   - handleData will be called by the sheet response and update the UI.
+   ------------------------- */
+function loadGoogleSheetOnce() {
+  const query = encodeURIComponent('SELECT A,B,C,D');
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}&tq=${query}&tqx=responseHandler:handleData&t=${Date.now()}`;
+
+  const prev = document.getElementById('gviz-loader');
+  if (prev) prev.remove();
+
+  const script = document.createElement('script');
+  script.id = 'gviz-loader';
+  script.src = url;
+  script.onerror = () => {
+    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-gray-400">Failed to load database</td></tr>`;
+  };
+  document.body.appendChild(script);
+}
+
+/* -------------------------
+   Response handler called by Google Visualization script
+   ------------------------- */
+function handleData(response) {
+  try {
+    const rows = (response && response.table && response.table.rows) ? response.table.rows : [];
+    const raw = rows.map(r => (r.c || []).map(c => (c && c.v) ? String(c.v) : '').join('|')).join('||');
+    const rawHash = simpleHash(raw);
+
+    // If nothing changed since last successful fetch, skip re-render
+    if (rawHash === lastRawResponseHash) {
+      setLastUpdated(new Date());
+      return;
+    }
+    lastRawResponseHash = rawHash;
+
     excelData = [];
-
-    let seasonCounters = {}; // track numbering per season
-
+    let seasonCounters = {};
     rows.forEach(row => {
       const name = row.c[0]?.v || '-';
       const code = row.c[1]?.v || '-';
       const season = row.c[2]?.v || '-';
+      const status = row.c[3]?.v || '';
       const seasonKey = String(season).trim().toLowerCase();
-
-      if (!seasonCounters[seasonKey]) {
-        seasonCounters[seasonKey] = 1;
-      } else {
-        seasonCounters[seasonKey]++;
-      }
-
-      excelData.push({
-        no: seasonCounters[seasonKey],
-        name: name,
-        code: code,
-        season: season
-      });
+      if (!seasonCounters[seasonKey]) seasonCounters[seasonKey] = 1;
+      else seasonCounters[seasonKey]++;
+      excelData.push({ no: seasonCounters[seasonKey], name, code, season, status });
     });
 
     generateSeason();
     renderTable(excelData);
+    setLastUpdated(new Date());
+  } catch (err) {
+    console.error('handleData error', err);
+  }
+}
+
+/* very small non-cryptographic hash */
+function simpleHash(s) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h.toString(16);
+}
+
+/* -------------------------
+   Season dropdown
+   ------------------------- */
+function generateSeason(){
+  const seasons = [...new Set(excelData.map(i => i.season))].filter(Boolean);
+  seasonFilter.innerHTML = `<option value="">All Season</option>`;
+  seasons.sort().forEach(s => {
+    seasonFilter.innerHTML += `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`;
+  });
+}
+
+/* -------------------------
+   Render table (includes STATUS column)
+   ------------------------- */
+function renderTable(data){
+  if (!data || data.length === 0){
+    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-gray-400">Data not found</td></tr>`;
+    return;
   }
 
-  // LOAD GOOGLE SHEET
-  function loadGoogleSheet() {
-    const sheetID = '1jGFnDTAKKexeODhLQ8zNbEw_iaz48xy5o0jB2GzTCLk';
-    const query = encodeURIComponent('SELECT A,B,C');
-    const url = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?sheet=All%20Season&tq=${query}&tqx=responseHandler:handleData`;
+  let html = '';
+  data.forEach((item, index) => {
+    const rowClass = index % 2 === 0 ? "bg-gray-800" : "bg-gray-900";
+    const safeName = escapeHtml(item.name);
+    const safeCode = escapeHtml(item.code);
+    const safeSeason = escapeHtml(item.season);
+    const safeStatus = escapeHtml(item.status || '-');
 
-    const script = document.createElement('script');
-    script.src = url;
-    script.onerror = () => {
-      tableBody.innerHTML = `
-        <tr>
-          <td colspan="4" class="text-center py-10 text-gray-400">
-            Failed to load database
-          </td>
-        </tr>
-      `;
-    };
-    document.body.appendChild(script);
-  }
-
-  // GENERATE SEASON
-  function generateSeason() {
-    const seasons = [...new Set(excelData.map(item => item.season))].filter(Boolean);
-    seasonFilter.innerHTML = `<option value="">All Season</option>`;
-    seasons.sort();
-    seasons.forEach(season => {
-      seasonFilter.innerHTML += `<option value="${season}">${season}</option>`;
-    });
-  }
-
-  // TABLE
-  function renderTable(data) {
-    if (!data || data.length === 0) {
-      tableBody.innerHTML = `
-        <tr>
-          <td colspan="4" class="text-center py-10 text-gray-400">
-            Data not found
-          </td>
-        </tr>
-      `;
-      return;
-    }
-
-    let html = '';
-    data.forEach((item, index) => {
-      const rowClass = index % 2 === 0 ? "bg-gray-800" : "bg-gray-900";
-      html += `
-        <tr class="${rowClass} border-b border-gray-700 hover:bg-gray-700 transition-all">
-          <td class="px-6 py-5">${item.no}</td>
-          <td class="px-6 py-5 font-bold">${escapeHtml(item.name)}</td>
-          <td class="px-6 py-5">
-            <span class="bg-red-900/30 text-red-400 px-4 py-2 rounded-full">
-              ${escapeHtml(item.code)}
-            </span>
-          </td>
-          <td class="px-6 py-5">
-            <span class="bg-gray-700 text-white px-4 py-2 rounded-full">
-              ${escapeHtml(item.season)}
-            </span>
-          </td>
-        </tr>
-      `;
-    });
-    tableBody.innerHTML = html;
-  }
-
-  // Simple HTML escape to avoid injection when rendering sheet content
-  function escapeHtml(str) {
-    return String(str || '').replace(/[&<>"'`=\/]/g, function(s) {
-      return ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-        '/': '&#x2F;',
-        '`': '&#x60;',
-        '=': '&#x3D;'
-      })[s];
-    });
-  }
-
-  // Normalize helpers
-  function normalizeCode(str) {
-    return String(str || '').toLowerCase().replace(/[\s\-_]/g, '');
-  }
-  function normalizeText(str) {
-    return String(str || '').toLowerCase().trim();
-  }
-  function tokenize(str) {
-    return normalizeText(str).split(/\s+/).filter(Boolean);
-  }
-
-  // SEARCH
-  function searchData() {
-    const rawQuery = searchInput.value.trim();
-    const queryTokens = tokenize(rawQuery);
-    const queryNormCode = normalizeCode(rawQuery);
-    const seasonSelected = seasonFilter.value;
-
-    if (!rawQuery && seasonSelected === '') {
-      renderTable(excelData);
-      return;
-    }
-
-    const filtered = excelData.filter(item => {
-      const nameTokens = tokenize(item.name);
-      const codeNorm = normalizeCode(item.code);
-      const seasonNorm = normalizeText(item.season);
-      const seasonMatch = seasonSelected === '' || seasonNorm === normalizeText(seasonSelected);
-
-      const nameMatch = queryTokens.length > 0
-        ? queryTokens.every(qt => nameTokens.some(nt => nt.includes(qt)))
-        : false;
-
-      const codeMatch = queryNormCode && codeNorm.includes(queryNormCode);
-
-      // If user only filtered by season (no query), allow season-only match
-      const noQueryButSeason = !rawQuery && seasonSelected !== '';
-
-      return (nameMatch || codeMatch || noQueryButSeason) && seasonMatch;
-    });
-
-    renderTable(filtered);
-  }
-
-  // EVENT
-  searchInput.addEventListener('input', searchData);
-  seasonFilter.addEventListener('change', searchData);
-
-  // ADMIN MODAL FUNCTIONS
-  function openLoginModal() {
-    loginModal.classList.remove('hidden');
-    loginModal.classList.add('flex');
-    // focus username for convenience
-    setTimeout(() => {
-      const u = document.getElementById('adminUser');
-      if (u) u.focus();
-    }, 100);
-  }
-
-  function closeLoginModal() {
-    loginModal.classList.add('hidden');
-    loginModal.classList.remove('flex');
-    // clear fields
-    document.getElementById('adminUser').value = '';
-    document.getElementById('adminPass').value = '';
-  }
-
-  function checkLogin() {
-    const user = document.getElementById('adminUser').value.trim();
-    const pass = document.getElementById('adminPass').value.trim();
-
-    if (user === 'development' && pass === 'admin') {
-      // optional: close modal briefly then redirect
-      closeLoginModal();
-      // redirect to the sheet edit link
-      window.location.href = 'https://docs.google.com/spreadsheets/d/1jGFnDTAKKexeODhLQ8zNbEw_iaz48xy5o0jB2GzTCLk/edit?usp=sharing';
-    } else {
-      // simple inline feedback instead of alert for better UX
-      flashInvalid();
-    }
-  }
-
-  function flashInvalid() {
-    const btn = document.querySelector('#loginModal button[onclick="checkLogin()"]');
-    if (!btn) {
-      alert('Invalid credentials. Try again.');
-      return;
-    }
-    const original = btn.innerText;
-    btn.innerText = 'Invalid';
-    btn.classList.add('bg-gray-600');
-    setTimeout(() => {
-      btn.innerText = original;
-      btn.classList.remove('bg-gray-600');
-    }, 1200);
-  }
-
-  // Close modal when clicking outside the modal content
-  loginModal.addEventListener('click', (e) => {
-    if (e.target === loginModal) closeLoginModal();
+    html += `
+      <tr class="${rowClass} border-b border-gray-700 hover:bg-gray-700 transition-all">
+        <td class="px-6 py-4 align-top">${item.no}</td>
+        <td class="px-6 py-4 align-top font-semibold">${safeName}</td>
+        <td class="px-6 py-4 align-top">
+          <div class="tooltip">
+            <button class="copyCode text-red-300 bg-red-900/20 px-3 py-1 rounded-full text-sm" data-code="${safeCode}">${safeCode}</button>
+            <div class="tip">Copied</div>
+          </div>
+        </td>
+        <td class="px-6 py-4 align-top">
+          <span class="bg-gray-700 text-white px-4 py-2 rounded-full text-sm">${safeSeason}</span>
+        </td>
+        <td class="px-6 py-4 align-top">
+          <span class="bg-gray-800 text-gray-200 px-4 py-2 rounded-full text-sm">${safeStatus}</span>
+        </td>
+      </tr>
+    `;
   });
 
-  // AUTO LOAD
-  window.onload = loadGoogleSheet;
+  tableBody.innerHTML = html;
+
+  // attach interactions: copy code
+  document.querySelectorAll('.copyCode').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const code = btn.getAttribute('data-code') || '';
+      navigator.clipboard?.writeText(code).then(() => {
+        const wrapper = btn.closest('.tooltip');
+        if (wrapper) {
+          wrapper.classList.add('show');
+          setTimeout(()=> wrapper.classList.remove('show'), 1100);
+        } else {
+          btn.innerText = 'Copied';
+          setTimeout(()=> btn.innerText = code, 900);
+        }
+      }).catch(()=> {
+        alert('Copy failed. Please copy manually.');
+      });
+    });
+  });
+}
+
+/* -------------------------
+   Search helpers
+   ------------------------- */
+function normalizeCode(str){ return String(str||'').toLowerCase().replace(/[\s\-_]/g,''); }
+function normalizeText(str){ return String(str||'').toLowerCase().trim(); }
+function tokenize(str){ return normalizeText(str).split(/\s+/).filter(Boolean); }
+
+function searchData(){
+  const rawQuery = searchInput.value.trim();
+  const queryTokens = tokenize(rawQuery);
+  const queryNormCode = normalizeCode(rawQuery);
+  const seasonSelected = seasonFilter.value;
+
+  if (rawQuery.length > 0) clearBtn.classList.remove('hidden'); else clearBtn.classList.add('hidden');
+
+  if (!rawQuery && seasonSelected === ''){
+    renderTable(excelData);
+    return;
+  }
+
+  const filtered = excelData.filter(item => {
+    const nameTokens = tokenize(item.name);
+    const codeNorm = normalizeCode(item.code);
+    const seasonNorm = normalizeText(item.season);
+    const seasonMatch = seasonSelected === '' || seasonNorm === normalizeText(seasonSelected);
+
+    const nameMatch = queryTokens.length > 0
+      ? queryTokens.every(qt => nameTokens.some(nt => nt.includes(qt)))
+      : false;
+
+    const codeMatch = queryNormCode && codeNorm.includes(queryNormCode);
+
+    const noQueryButSeason = !rawQuery && seasonSelected !== '';
+
+    return (nameMatch || codeMatch || noQueryButSeason) && seasonMatch;
+  });
+
+  renderTable(filtered);
+}
+
+/* clear search */
+clearBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  clearBtn.classList.add('hidden');
+  // trigger a reload when user clears the search
+  loadGoogleSheetOnce();
+  searchData();
+});
+
+/* events */
+searchInput.addEventListener('input', onSearchInput);
+seasonFilter.addEventListener('change', searchData);
+
+/* -------------------------
+   Auto-refresh only when user deletes input in search bar
+   - We detect deletion by comparing previous value length to current.
+   - Debounce reload to avoid rapid repeated requests.
+   ------------------------- */
+let previousSearchValue = '';
+let deletionDebounceTimer = null;
+const DEBOUNCE_MS = 450;
+
+function onSearchInput(e) {
+  const current = e.target.value;
+  // show/hide clear button
+  if (current.length > 0) clearBtn.classList.remove('hidden'); else clearBtn.classList.add('hidden');
+
+  // If user deleted characters (current length < previous length), trigger a reload
+  if (current.length < previousSearchValue.length) {
+    // debounce reload
+    if (deletionDebounceTimer) clearTimeout(deletionDebounceTimer);
+    deletionDebounceTimer = setTimeout(() => {
+      loadGoogleSheetOnce();
+      deletionDebounceTimer = null;
+    }, DEBOUNCE_MS);
+  }
+
+  // update previous value and run local search filter
+  previousSearchValue = current;
+  searchData();
+}
+
+/* -------------------------
+   Admin modal interactions
+   - username required: "development"
+   - password required: "admin"
+   - pressing Enter in username or password will trigger login
+   - spreadsheet opens in a new tab after successful login
+   ------------------------- */
+function openLoginModal(){
+  loginModal.classList.remove('hidden');
+  loginModal.style.opacity = '0';
+  loginModal.style.display = 'flex';
+  requestAnimationFrame(()=> {
+    loginModal.style.opacity = '1';
+    const card = loginModal.querySelector('.modal-card');
+    if (card) {
+      card.style.transform = 'translateY(6px) scale(.98)';
+      card.style.opacity = '0';
+      setTimeout(()=> {
+        card.style.transform = 'translateY(0) scale(1)';
+        card.style.opacity = '1';
+      }, 10);
+    }
+  });
+  setTimeout(()=> adminUser.focus(), 160);
+}
+
+function closeLoginModal(){
+  const card = loginModal.querySelector('.modal-card');
+  if (card) {
+    card.style.transform = 'translateY(6px) scale(.98)';
+    card.style.opacity = '0';
+  }
+  loginModal.style.opacity = '0';
+  setTimeout(()=> {
+    loginModal.classList.add('hidden');
+    loginModal.style.display = 'none';
+    adminUser.value = '';
+    adminPass.value = '';
+    loginBtn.disabled = false;
+    loginBtn.innerText = 'Login';
+  }, 220);
+}
+
+function checkLogin(){
+  const user = adminUser.value.trim();
+  const pass = adminPass.value.trim();
+
+  if (user === 'development' && pass === 'admin'){
+    loginBtn.disabled = true;
+    loginBtn.innerText = 'Opening...';
+    setTimeout(()=> {
+      window.open(SHEET_EDIT_URL, '_blank');
+      closeLoginModal();
+    }, 420);
+  } else {
+    const card = loginModal.querySelector('.modal-card');
+    if (card) {
+      card.animate([
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-8px)' },
+        { transform: 'translateX(8px)' },
+        { transform: 'translateX(0)' }
+      ], { duration: 360, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    }
+    loginBtn.innerText = 'Invalid';
+    setTimeout(()=> loginBtn.innerText = 'Login', 900);
+  }
+}
+
+/* Submit on Enter */
+adminUser.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (adminUser.value.trim() && !adminPass.value.trim()) {
+      adminPass.focus();
+    } else {
+      checkLogin();
+    }
+  }
+});
+adminPass.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    checkLogin();
+  }
+});
+loginForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  checkLogin();
+});
+
+/* close modal when clicking backdrop */
+loginModal.addEventListener('click', (e) => {
+  if (e.target === loginModal) closeLoginModal();
+});
+
+/* keyboard shortcuts */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'k' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  }
+  if (e.key === 'Escape') {
+    if (!loginModal.classList.contains('hidden')) closeLoginModal();
+  }
+});
+
+/* -------------------------
+   Initial load
+   - load sheet once on page load
+   ------------------------- */
+window.addEventListener('load', () => {
+  setTimeout(()=> underline.classList.add('active'), 220);
+  loadGoogleSheetOnce();
+});
 </script>
 
 </body>
