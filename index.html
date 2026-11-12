@@ -1,126 +1,179 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>COLORO SEARCH APP</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --accent:#ef4444;
-    --bg-1:#0a0a0a;
-    --bg-2:#1a1a1a;
-    --bg-3:#2d2d2d;
+    --bg-1:#050505;
+    --bg-2:#0f0f11;
+    --bg-3:#18181b;
   }
 
   body{
-    background: linear-gradient(135deg,var(--bg-1),var(--bg-2),var(--bg-3));
+    background: radial-gradient(circle at 50% -20%, #1c1917 0%, var(--bg-1) 60%);
+    background-attachment: fixed;
     min-height:100vh;
-    font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    font-family:'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: #f4f4f5;
   }
 
-  ::-webkit-scrollbar{ width:8px; height:8px; }
-  ::-webkit-scrollbar-thumb{ background:#444; border-radius:20px; }
+  ::-webkit-scrollbar{ width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+  ::-webkit-scrollbar-thumb{ background: rgba(239, 68, 68, 0.4); border-radius:20px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(239, 68, 68, 0.7); }
 
   .shimmer {
     position:relative;
     overflow:hidden;
-    background:linear-gradient(90deg,#111 25%, #1b1b1b 50%, #111 75%);
+    background:linear-gradient(90deg,#18181b 25%, #27272a 50%, #18181b 75%);
     background-size:200% 100%;
-    animation: shimmer 1.6s linear infinite;
+    animation: shimmer 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
   @keyframes shimmer {
     0% { background-position:200% 0; }
     100% { background-position:-200% 0; }
   }
 
-  .modal-backdrop { transition: opacity .22s ease; }
-  .modal-card { transform-origin:center center; transition: transform .22s cubic-bezier(.2,.9,.3,1), opacity .18s ease; }
+  .glass-card {
+    background: rgba(24, 24, 27, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  }
 
-  .admin-btn { transition: transform .18s ease, box-shadow .18s ease; }
-  .admin-btn:active { transform: translateY(1px) scale(.995); }
-  .admin-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 30px rgba(239,68,68,.12); }
+  .modal-backdrop { 
+    transition: all .25s cubic-bezier(0.16, 1, 0.3, 1); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .modal-card { 
+    transform-origin:center center; 
+    transition: all .3s cubic-bezier(0.34, 1.56, 0.64, 1); 
+  }
+
+  .admin-btn { 
+    transition: all .25s cubic-bezier(0.4, 0, 0.2, 1); 
+  }
+  .admin-btn:active { transform: translateY(1px) scale(.98); }
+  .admin-btn:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.4); 
+  }
 
   .tooltip { position:relative; display:inline-block; }
   .tooltip .tip {
-    position:absolute; top:-36px; right:0; background:#111; color:#fff; padding:6px 8px; border-radius:6px;
-    font-size:12px; opacity:0; transform:translateY(6px); transition:opacity .18s ease, transform .18s ease;
-    pointer-events:none; white-space:nowrap; box-shadow:0 6px 18px rgba(0,0,0,.5);
+    position:absolute; top:-38px; right:0; background:#09090b; color:#fff; padding:5px 10px; border-radius:8px;
+    font-size:11px; font-weight:600; opacity:0; transform:translateY(6px); transition:all .2s ease;
+    pointer-events:none; white-space:nowrap; box-shadow:0 10px 25px -5px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255,255,255,0.1);
   }
   .tooltip.show .tip { opacity:1; transform:translateY(0); }
 
-  input:focus, select:focus { box-shadow: 0 0 0 6px rgba(239,68,68,0.06); }
+  input:focus, select:focus { 
+    border-color: rgba(239, 68, 68, 0.8) !important;
+    box-shadow: 0 0 0 4px rgba(239,68,68,0.15) !important; 
+  }
 
   .header-underline {
-    height:4px; width:0; background:linear-gradient(90deg,var(--accent),#ff7b7b);
-    transition: width .5s cubic-bezier(.2,.9,.3,1); border-radius:999px; margin:0 auto;
+    height:3px; width:0; background:linear-gradient(90deg, transparent, var(--accent), transparent);
+    transition: width .6s cubic-bezier(0.16, 1, 0.3, 1); border-radius:999px; margin:0 auto;
   }
   .header-underline.active { width:160px; }
 
-  .copyCode { transition: transform .12s ease, background .12s ease; }
-  .copyCode:active { transform: translateY(1px); }
+  @media(min-width: 768px) {
+    .header-underline.active { width:220px; }
+  }
 
-  .last-updated { font-size:13px; color:#9ca3af; }
+  .copyCode { transition: all .2s ease; }
+  .copyCode:hover { transform: translateY(-1px); filter: brightness(1.1); }
+  .copyCode:active { transform: translateY(0); }
 
-  @media (max-width:640px){ .admin-btn { padding:8px 12px; } }
+  .last-updated { font-size:11px; font-weight: 500; color:#a1a1aa; }
+  @media(min-width: 768px) {
+    .last-updated { font-size:12px; }
+  }
+
+  /* Smooth row hover transition */
+  tbody tr {
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
 </style>
 </head>
-<body class="text-white p-6">
+<body class="text-zinc-100 p-3 sm:p-5 md:p-8 antialiased selection:bg-red-500 selection:text-white">
 
 <div class="max-w-7xl mx-auto relative">
 
   <!-- HEADER -->
-  <div class="relative mb-8">
-    <div class="text-center">
-      <h1 id="appTitle" class="text-4xl md:text-5xl font-extrabold mb-3">COLORO SEARCH APP</h1>
+  <div class="relative mb-6 sm:mb-10 pt-2 sm:pt-4">
+    <div class="text-center px-12 sm:px-0">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-[11px] sm:text-xs font-semibold mb-3 sm:mb-4 tracking-wider uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span> PWI2 Dev COLORO Index
+      </div>
+      <h1 id="appTitle" class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-2 sm:mb-3 bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">COLORO SEARCH APP</h1>
       <div id="underline" class="header-underline"></div>
-      <p class="text-gray-400 mt-3">v1.1</p>
+      <p class="text-zinc-400 mt-2 sm:mt-3 text-xs sm:text-sm md:text-base font-medium">v1.2</p>
     </div>
 
     <!-- ADMIN LOGIN BUTTON (top-right) -->
-    <div class="absolute right-0 top-0 mt-4 mr-4">
+    <div class="absolute right-0 top-0 mt-1 sm:mt-2 mr-0 sm:mr-2">
       <button
         id="adminBtn"
         onclick="openLoginModal()"
-        class="admin-btn bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-lg shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-red-500"
+        class="admin-btn bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-semibold px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-lg shadow-red-900/20 text-xs sm:text-sm tracking-wide flex items-center gap-1.5 sm:gap-2 focus:outline-none"
         aria-label="Admin Login"
       >
-        Admin Login
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <span class="hidden xs:inline">Admin Login</span><span class="xs:hidden">Login</span>
       </button>
     </div>
   </div>
 
   <!-- SEARCH BAR -->
-  <div class="grid md:grid-cols-2 gap-6 mb-4">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
 
     <!-- SEARCH -->
-    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 shadow-lg transform transition-all hover:scale-[1.01]">
-      <label class="block text-red-500 font-bold text-lg mb-3">Search COLORO Name or Code</label>
+    <div class="glass-card rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-red-500/30">
+      <label class="block text-red-400 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2 sm:mb-3 flex items-center gap-2">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        Search COLORO Name or Code
+      </label>
       <div class="relative">
         <input
           type="text"
           id="searchInput"
           placeholder="Example: BLUE or 123456 or 123-45-67"
-          class="w-full bg-black border border-gray-600 rounded-md px-5 py-4 outline-none text-white"
+          class="w-full bg-zinc-950/80 border border-zinc-800 rounded-xl px-3.5 sm:px-4 py-3 sm:py-3.5 pl-3.5 sm:pl-4 pr-10 outline-none text-white text-xs sm:text-sm transition-all placeholder:text-zinc-600 font-medium"
           autocomplete="off"
         />
-        <button id="clearSearch" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hidden" aria-label="Clear search">
+        <button id="clearSearch" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white hidden w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center text-xs transition-colors" aria-label="Clear search">
           ✕
         </button>
       </div>
-      <p id="searchHint" class="text-gray-500 mt-3 text-sm">Type a name or code.</p>
+      <p id="searchHint" class="text-zinc-500 mt-2 sm:mt-3 text-[11px] sm:text-xs font-medium">Type a name or code to filter instantly.</p>
     </div>
 
     <!-- SEASON FILTER + LAST UPDATED -->
-    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 shadow-lg transform transition-all hover:scale-[1.01] flex flex-col justify-between">
+    <div class="glass-card rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-red-500/30 flex flex-col justify-between">
       <div>
-        <label class="block text-red-500 font-bold text-lg mb-3">Filter by Season</label>
-        <select id="seasonFilter" class="w-full bg-black border border-gray-600 rounded-md px-5 py-4 outline-none text-white">
+        <label class="block text-red-400 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2 sm:mb-3 flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+          Filter by Season
+        </label>
+        <select id="seasonFilter" class="w-full bg-zinc-950/80 border border-zinc-800 rounded-xl px-3.5 sm:px-4 py-3 sm:py-3.5 outline-none text-white text-xs sm:text-sm transition-all font-medium cursor-pointer">
           <option value="">All Season</option>
         </select>
-        <div class="mt-3 text-sm text-gray-500">Select a season to narrow results.</div>
+        <div class="mt-2 sm:mt-3 text-[11px] sm:text-xs text-zinc-500 font-medium">Select a season to narrow down results.</div>
       </div>
-      <div class="mt-4 text-right">
+      <div class="mt-3 sm:mt-4 pt-3 border-t border-zinc-800/60 flex items-center justify-between">
+        <span class="text-[11px] sm:text-xs text-zinc-500 font-medium flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Live Status
+        </span>
         <div class="last-updated" id="lastUpdated">Last updated: —</div>
       </div>
     </div>
@@ -128,21 +181,21 @@
   </div>
 
   <!-- TABLE -->
-  <div class="bg-gray-900 border border-gray-700 rounded-2xl overflow-hidden shadow-lg">
-    <div class="overflow-auto max-h-[640px]">
-      <table class="w-full">
-        <thead class="bg-black sticky top-0">
+  <div class="glass-card rounded-2xl overflow-hidden border border-zinc-800/80">
+    <div class="overflow-x-auto max-h-[640px] w-full">
+      <table class="w-full text-left border-collapse min-w-[650px] md:min-w-full">
+        <thead class="bg-zinc-950/90 sticky top-0 z-10 backdrop-blur-md border-b border-zinc-800">
           <tr>
-            <th class="text-left px-6 py-4 text-red-500">No</th>
-            <th class="text-left px-6 py-4 text-red-500">COLORO NAME</th>
-            <th class="text-left px-6 py-4 text-red-500">COLORO CODE</th>
-            <th class="text-left px-6 py-4 text-red-500">SEASON</th>
-            <th class="text-left px-6 py-4 text-red-500">NAMA PEMINJAM</th>
+            <th class="px-4 sm:px-6 py-3.5 sm:py-4 text-red-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider">No</th>
+            <th class="px-4 sm:px-6 py-3.5 sm:py-4 text-red-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider">COLORO NAME</th>
+            <th class="px-4 sm:px-6 py-3.5 sm:py-4 text-red-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider">COLORO CODE</th>
+            <th class="px-4 sm:px-6 py-3.5 sm:py-4 text-red-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider">SEASON</th>
+            <th class="px-4 sm:px-6 py-3.5 sm:py-4 text-red-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider">NAMA PEMINJAM</th>
           </tr>
         </thead>
-        <tbody id="tableBody">
+        <tbody id="tableBody" class="divide-y divide-zinc-800/50 text-xs sm:text-sm">
           <tr>
-            <td colspan="5" class="text-center py-10 text-gray-400 shimmer">
+            <td colspan="5" class="text-center py-10 sm:py-12 text-zinc-500 shimmer font-medium">
               Loading database...
             </td>
           </tr>
@@ -154,22 +207,30 @@
 </div>
 
 <!-- LOGIN MODAL -->
-<div id="loginModal" class="fixed inset-0 bg-black/70 hidden modal-backdrop z-50 items-center justify-center">
-  <div class="modal-card bg-gray-900 border border-gray-700 rounded-2xl p-6 w-96 mx-4">
-    <h2 class="text-2xl font-bold text-red-500 mb-4 text-center">Admin Login</h2>
+<div id="loginModal" class="fixed inset-0 bg-black/80 hidden modal-backdrop z-50 items-center justify-center p-4">
+  <div class="modal-card glass-card border border-zinc-700/80 rounded-2xl p-6 md:p-8 w-full max-w-sm shadow-2xl">
+    <div class="text-center mb-6">
+      <div class="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+      </div>
+      <h2 class="text-xl font-bold tracking-tight text-white">Admin Authentication</h2>
+      <p class="text-xs text-zinc-400 mt-1">Enter your credentials to access management tools.</p>
+    </div>
 
-    <form id="loginForm" onsubmit="return false;">
-      <label class="block text-gray-400 mb-2">Username</label>
-      <input type="text" id="adminUser" class="w-full mb-3 px-4 py-3 bg-black border border-gray-600 rounded-md text-white outline-none" autocomplete="username" />
+    <form id="loginForm" onsubmit="return false;" class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Username</label>
+        <input type="text" id="adminUser" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white outline-none transition-all font-medium" autocomplete="username" placeholder="Enter username" />
+      </div>
 
-      <label class="block text-gray-400 mb-2">Password</label>
-      <input type="password" id="adminPass" class="w-full mb-4 px-4 py-3 bg-black border border-gray-600 rounded-md text-white outline-none" autocomplete="current-password" />
+      <div>
+        <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Password</label>
+        <input type="password" id="adminPass" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white outline-none transition-all font-medium" autocomplete="current-password" placeholder="••••••••" />
+      </div>
 
-      <div class="flex justify-between items-center">
-        <button type="button" onclick="closeLoginModal()" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-md">Cancel</button>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="checkLogin()" id="loginBtn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md">Login</button>
-        </div>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeLoginModal()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold px-4 py-2.5 rounded-xl text-xs transition-colors">Cancel</button>
+        <button type="button" onclick="checkLogin()" id="loginBtn" class="bg-red-600 hover:bg-red-500 text-white font-semibold px-5 py-2.5 rounded-xl text-xs shadow-lg shadow-red-900/30 transition-all">Login</button>
       </div>
     </form>
   </div>
@@ -210,7 +271,7 @@ function escapeHtml(str){
   });
 }
 function setLastUpdated(date = new Date()){
-  lastUpdatedEl.textContent = `Last updated: ${date.toLocaleString()}`;
+  lastUpdatedEl.textContent = `Last updated: ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
 }
 
 /* -------------------------
@@ -229,7 +290,7 @@ function loadGoogleSheetOnce() {
   script.id = 'gviz-loader';
   script.src = url;
   script.onerror = () => {
-    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-gray-400">Failed to load database</td></tr>`;
+    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-red-400 font-medium">Failed to load database</td></tr>`;
   };
   document.body.appendChild(script);
 }
@@ -297,33 +358,33 @@ function generateSeason(){
    ------------------------- */
 function renderTable(data){
   if (!data || data.length === 0){
-    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-gray-400">Data not found</td></tr>`;
+    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-12 text-zinc-500 font-medium">Data not found</td></tr>`;
     return;
   }
 
   let html = '';
   data.forEach((item, index) => {
-    const rowClass = index % 2 === 0 ? "bg-gray-800" : "bg-gray-900";
+    const rowClass = index % 2 === 0 ? "bg-zinc-900/40" : "bg-transparent";
     const safeName = escapeHtml(item.name);
     const safeCode = escapeHtml(item.code);
     const safeSeason = escapeHtml(item.season);
     const safeStatus = escapeHtml(item.status || '-');
 
     html += `
-      <tr class="${rowClass} border-b border-gray-700 hover:bg-gray-700 transition-all">
-        <td class="px-6 py-4 align-top">${item.no}</td>
-        <td class="px-6 py-4 align-top font-semibold">${safeName}</td>
-        <td class="px-6 py-4 align-top">
+      <tr class="${rowClass} hover:bg-zinc-800/60 border-b border-zinc-800/40 transition-colors">
+        <td class="px-4 sm:px-6 py-3.5 sm:py-4 align-middle text-zinc-400 font-semibold text-xs">${item.no}</td>
+        <td class="px-4 sm:px-6 py-3.5 sm:py-4 align-middle font-bold text-white tracking-wide">${safeName}</td>
+        <td class="px-4 sm:px-6 py-3.5 sm:py-4 align-middle">
           <div class="tooltip">
-            <button class="copyCode text-red-300 bg-red-900/20 px-3 py-1 rounded-full text-sm" data-code="${safeCode}">${safeCode}</button>
-            <div class="tip">Copied</div>
+            <button class="copyCode text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-xs font-bold tracking-wider" data-code="${safeCode}">${safeCode}</button>
+            <div class="tip">Copied to clipboard</div>
           </div>
         </td>
-        <td class="px-6 py-4 align-top">
-          <span class="bg-gray-700 text-white px-4 py-2 rounded-full text-sm">${safeSeason}</span>
+        <td class="px-4 sm:px-6 py-3.5 sm:py-4 align-middle">
+          <span class="bg-zinc-800/80 border border-zinc-700/60 text-zinc-200 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-xs font-semibold">${safeSeason}</span>
         </td>
-        <td class="px-6 py-4 align-top">
-          <span class="bg-gray-800 text-gray-200 px-4 py-2 rounded-full text-sm">${safeStatus}</span>
+        <td class="px-4 sm:px-6 py-3.5 sm:py-4 align-middle">
+          <span class="bg-zinc-900/90 border border-zinc-800 text-zinc-300 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-xs font-medium">${safeStatus}</span>
         </td>
       </tr>
     `;
@@ -449,7 +510,7 @@ function openLoginModal(){
     loginModal.style.opacity = '1';
     const card = loginModal.querySelector('.modal-card');
     if (card) {
-      card.style.transform = 'translateY(6px) scale(.98)';
+      card.style.transform = 'translateY(10px) scale(.95)';
       card.style.opacity = '0';
       setTimeout(()=> {
         card.style.transform = 'translateY(0) scale(1)';
@@ -463,7 +524,7 @@ function openLoginModal(){
 function closeLoginModal(){
   const card = loginModal.querySelector('.modal-card');
   if (card) {
-    card.style.transform = 'translateY(6px) scale(.98)';
+    card.style.transform = 'translateY(10px) scale(.95)';
     card.style.opacity = '0';
   }
   loginModal.style.opacity = '0';
@@ -474,7 +535,7 @@ function closeLoginModal(){
     adminPass.value = '';
     loginBtn.disabled = false;
     loginBtn.innerText = 'Login';
-  }, 220);
+  }, 250);
 }
 
 function checkLogin(){
