@@ -1,586 +1,1207 @@
-
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Footwear Color Lab</title>
-
-<style>
-:root {
-  --bg:#f3f5f8;
-  --card:#ffffff;
-  --ink:#172033;
-  --muted:#667085;
-  --blue:#315de8;
-  --line:#e1e6ee;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-}
-header {
-  background:linear-gradient(135deg,#101827,#203b6b);
-  color:white;
-  padding:25px 18px;
-}
-header h1 {margin:8px 0;font-size:26px}
-header p {font-size:13px;color:#d5def1}
-main {
-  max-width:1050px;
-  margin:20px auto;
-  padding:0 14px;
-  display:grid;
-  grid-template-columns:1.3fr .8fr;
-  gap:15px;
-}
-.card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:16px;
-  margin-bottom:12px;
-}
-h2 {font-size:17px;margin:0 0 7px}
-.sub {font-size:12px;color:var(--muted);line-height:1.5}
-.camera {
-  position:relative;
-  background:#111827;
-  border-radius:14px;
-  overflow:hidden;
-  aspect-ratio:4/3;
-}
-video {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.crosshair {
-  position:absolute;
-  top:50%;left:50%;
-  width:80px;height:80px;
-  transform:translate(-50%,-50%);
-  border:2px solid white;
-  border-radius:50%;
-  box-shadow:0 0 0 999px #0002;
-  pointer-events:none;
-}
-button,.upload {
-  border:0;
-  border-radius:10px;
-  padding:12px 14px;
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.primary {background:var(--blue);color:white}
-.dark {background:#172033;color:white}
-.soft {background:#edf1f7;color:#28354b}
-.danger {background:#fff0ef;color:#b42318}
-.controls {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:12px;
-}
-#photo {display:none}
-.result {
-  display:grid;
-  grid-template-columns:85px 1fr;
-  gap:13px;
-  align-items:center;
-  margin-top:15px;
-  border:1px solid var(--line);
-  padding:12px;
-  border-radius:13px;
-}
-.chip {
-  height:80px;
-  border-radius:10px;
-  background:#D9DEE8;
-}
-.hex {font-size:25px;font-weight:800}
-.rgb {font-size:12px;color:var(--muted);margin-top:5px}
-.field {margin-top:12px}
-.field label {
-  display:block;
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:6px;
-}
-input,select {
-  width:100%;
-  padding:12px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  font-size:13px;
-  background:white;
-}
-.save {width:100%;margin-top:15px}
-.swatches {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:9px;
-  margin-top:15px;
-}
-.swatch {
-  border:1px solid var(--line);
-  border-radius:11px;
-  overflow:hidden;
-}
-.swatch-color {height:65px}
-.swatch-body {padding:9px}
-.swatch-name {font-size:12px;font-weight:bold}
-.swatch-code {font-size:11px;color:var(--muted);margin-top:4px}
-.swatch-meta {font-size:10px;color:var(--muted);margin-top:5px}
-.swatch button {padding:7px;font-size:10px;margin-top:8px}
-.note {
-  background:#fff8e7;
-  padding:12px;
-  border-radius:10px;
-  font-size:11px;
-  line-height:1.5;
-  margin-top:14px;
-}
-@media(max-width:750px) {
-  main {grid-template-columns:1fr;margin-top:12px}
-  header h1 {font-size:23px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coloro Index</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFA583',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B22',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DAD9E3',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FC',
+        'light-surface-container': '#EEEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E3E1EB',
+        'light-on-surface': '#1A1B22',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2F3037',
+        'light-inverse-on-surface': '#F1F0FA',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFA583',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EB',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383940',
+        'dark-surface-container-lowest': '#0D0E14',
+        'dark-surface-container-low': '#1A1B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E3E1EB',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E3E1EB',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideIn 260ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .toast-anim {
+      transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1), transform 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .modal-backdrop-anim {
+      transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .modal-card-anim {
+      transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1), transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-slide, .toast-anim, .modal-backdrop-anim, .modal-card-anim {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+<body class="bg-dark-surface-container-low text-dark-on-surface font-body antialiased">
+  <div class="relative min-h-screen flex flex-col overflow-x-hidden">
 
-<body>
+    <!-- SLIM TOP UTILITY BAR -->
+    <header class="relative z-10 bg-dark-surface-container-lowest border-b border-dark-outline-variant/50">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Coloro Index</h1>
+          <span id="liveDot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Live sync active" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+        </div>
 
-<header>
-  <div style="font-size:11px;letter-spacing:2px;color:#b9c8ed">
-    FOOTWEAR INTELLIGENCE
+        <button id="adminBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openLoginModal()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container hover:border-dark-outline hover:-translate-y-0.5 active:translate-y-0 transition-transform transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Admin</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAGNETIC DOT MATRIX ON BLANK CANVAS -->
+    <canvas id="dotMatrixCanvas" aria-hidden="true" class="pointer-events-none fixed inset-0 w-full h-full z-0"></canvas>
+
+    <!-- MAIN CONTENT (VERTICALLY CENTERED LIKE GEMINI WELCOME) -->
+    <main id="mainContainer" class="relative z-10 flex-1 w-full mx-auto px-page-margin md:px-gutter-xl py-gutter-xl pb-20 md:pb-24 flex flex-col items-center justify-center">
+
+      <!-- CENTERED SEARCH HERO -->
+      <section id="searchHero" aria-label="Search and filter" class="relative z-20 w-full max-w-2xl flex flex-col items-center">
+        <h2 id="welcomeHeading" data-design-text-token="display-lg" class="font-display text-headline-lg md:text-display-lg text-dark-on-surface text-center text-balance mb-gutter-lg md:mb-gutter-xl">Find a Coloro swatch</h2>
+
+        <!-- GEMINI-STYLE UNIFIED SEARCH BOX -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-xl p-gutter-md md:p-gutter-lg hover:border-dark-outline focus-within:border-dark-primary focus-within:ring-2 focus-within:ring-dark-primary/20 transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-sm md:gap-gutter-md">
+            <input id="searchInput" type="text" inputmode="search" aria-label="Search Coloro name or code" placeholder="Search Coloro name or code (e.g. BLUE, 123-45-67)" autocomplete="off" class="w-full bg-transparent border-0 p-0 font-body text-title-md md:text-headline-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-0">
+            <button id="clearSearch" type="button" aria-label="Clear search" hidden class="w-7 h-7 md:w-8 md:h-8 rounded-full bg-dark-surface-container text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface hover:scale-105 active:scale-95 transition-transform transition-colors duration-state-change ease-state-change flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md md:text-title-md">close</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-xs md:gap-gutter-md pt-gutter-sm md:pt-gutter-md mt-gutter-sm md:mt-gutter-md border-t border-dark-outline-variant/30">
+            <div class="flex items-center gap-gutter-xs md:gap-gutter-sm min-w-0">
+              <div id="seasonDropdown" class="relative shrink-0">
+                <input type="hidden" id="seasonFilter" value="">
+                <button id="seasonMenuBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter by season" class="inline-flex items-center gap-1 md:gap-gutter-xs bg-dark-surface-container-low border border-dark-outline-variant rounded-full pl-3 pr-2 md:pl-gutter-md md:pr-3 py-1 md:py-gutter-xs font-label text-label-sm md:text-label-md text-dark-on-surface hover:border-dark-outline hover:bg-dark-surface-container focus:outline-none focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span id="seasonMenuLabel">All Seasons</span>
+                  <span id="seasonMenuChevron" class="material-symbols-outlined text-body-md text-dark-on-surface-variant transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+                </button>
+                <div id="seasonMenu" role="listbox" aria-label="Season options" hidden class="absolute left-0 top-full mt-2 w-48 md:w-52 max-h-64 overflow-y-auto z-30 bg-dark-surface-container-lowest border border-dark-outline-variant rounded-xl shadow-xl p-1.5 opacity-0 -translate-y-1 transition-opacity transition-transform duration-state-change ease-state-change">
+                  <button type="button" role="option" aria-selected="true" data-season="" data-label="All Seasons" class="w-full flex items-center justify-between px-gutter-md py-gutter-xs rounded-lg font-label text-label-md text-dark-primary bg-dark-surface-container hover:bg-dark-surface-container-high transition-colors duration-state-change text-left">
+                    <span>All Seasons</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </button>
+                </div>
+              </div>
+
+              <button id="toggleAllBtn" type="button" onclick="toggleAllResults()" class="inline-flex items-center gap-1 md:gap-gutter-xs px-2.5 md:px-gutter-md py-1 md:py-gutter-xs rounded-full bg-dark-surface-container text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface hover:-translate-y-0.5 active:translate-y-0 transition-transform transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-body-sm md:text-body-md" aria-hidden="true">table_rows</span>
+                <span class="font-label text-label-sm md:text-label-md">Browse all</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs md:gap-gutter-sm shrink-0">
+              <span id="resultCount" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 md:px-gutter-md py-1 md:py-gutter-xs rounded-full bg-dark-surface-container-low text-dark-on-surface-variant shrink-0">
+                <span class="font-label text-label-sm md:text-label-md tabular-nums">Loading...</span>
+              </span>
+
+              <button type="button" aria-label="Search" onclick="applyFilter(true)" class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-full bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container hover:scale-105 active:scale-95 transition-transform transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- QUICK SUGGESTIONS (POPULATED DYNAMICALLY FROM GOOGLE SHEET) -->
+        <div id="quickSuggestions" class="w-full max-w-xl mt-gutter-lg md:mt-gutter-xl flex flex-col gap-gutter-xs"></div>
+      </section>
+
+      <!-- RESPONSIVE RESULTS: CARDS ON MOBILE, ENLARGED TABLE ON DESKTOP -->
+      <section id="resultsSection" aria-label="Coloro results" hidden class="relative z-10 w-full max-w-6xl mt-gutter-lg md:mt-gutter-xl">
+        <!-- Mobile Swatch Cards -->
+        <div id="colorList" class="flex flex-col gap-gutter-sm md:hidden">
+          <!-- Rendered by inline script -->
+        </div>
+
+        <!-- Desktop Enlarged Table -->
+        <div class="hidden md:block bg-dark-surface-container-lowest rounded-lg overflow-hidden">
+          <div class="max-h-[640px] overflow-y-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-dark-surface-container border-b border-dark-outline-variant/50 sticky top-0 z-10">
+                <tr>
+                  <th class="px-gutter-xl py-gutter-md font-label text-label-lg text-dark-on-surface-variant w-32">Season</th>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface-variant w-20">No</th>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface-variant">Swatch</th>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface-variant">Coloro Name</th>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-lg text-dark-on-surface-variant">Coloro Code</th>
+                  <th class="px-gutter-xl py-gutter-md font-label text-label-lg text-dark-on-surface-variant">Nama Peminjam</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody" class="divide-y divide-dark-outline-variant/30">
+                <!-- Rendered by inline script -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- COMPACT FOOTER META -->
+    <footer class="relative z-10 px-page-margin py-gutter-lg text-center">
+      <p id="lastUpdated" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+        PWI2 Dev COLORO Index · Tap or click any Coloro row to copy its code · Last updated: —
+      </p>
+    </footer>
+
   </div>
-  <h1>Footwear Color Lab</h1>
-  <p>Mobile Color Scanner & Material Color Library</p>
-</header>
 
-<main>
+  <!-- COPY TOAST -->
+  <div id="copyToast" role="status" aria-live="polite" hidden class="toast-anim opacity-0 translate-y-2 fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-dark-inverse-surface text-dark-inverse-on-surface px-gutter-lg py-gutter-sm rounded-full flex items-center gap-gutter-xs shadow-lg">
+    <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check_circle</span>
+    <span id="copyToastText" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Copied</span>
+  </div>
 
-<section class="card">
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="loginModal" hidden class="modal-backdrop-anim opacity-0 fixed inset-0 z-50 bg-dark-on-surface/50 flex items-center justify-center p-gutter-lg">
+    <div id="loginModalCard" class="modal-card-anim opacity-0 translate-y-2 scale-95 bg-dark-surface-container-lowest rounded-lg p-gutter-xl w-full max-w-sm border border-dark-outline-variant/50">
+      <div class="flex items-center justify-between mb-gutter-lg">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Admin Login</h2>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" onclick="closeLoginModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-surface-container text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
 
-<h2>Live Color Scanner</h2>
-<p class="sub">
-Arahkan lingkaran ke area material atau komponen sepatu.
-Tekan Scan Color untuk membaca warna.
-</p>
-
-<div class="camera">
-  <video id="video" autoplay playsinline muted></video>
-  <div class="crosshair" id="crosshair"></div>
-</div>
-
-<p class="sub" id="status">Kamera belum aktif</p>
-
-<div class="controls">
-  <button class="primary" onclick="startCamera()">
-    Aktifkan Kamera
-  </button>
-  <button class="dark" onclick="scanColor()">
-    Scan Color
-  </button>
-  <button class="soft" onclick="switchCamera()">
-    Ganti Kamera
-  </button>
-  <label class="upload soft" for="photo">Upload Foto</label>
-  <input id="photo" type="file" accept="image/*">
-</div>
-
-<div class="result">
-  <div class="chip" id="chip"></div>
-  <div>
-    <div class="hex" id="hex">#D9DEE8</div>
-    <div class="rgb" id="rgb">RGB 217, 222, 232</div>
-    <div class="controls">
-      <button class="soft" onclick="copyHex()">Copy HEX</button>
-      <button class="soft" onclick="copyRGB()">Copy RGB</button>
+      <form id="loginForm" onsubmit="return false;" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="adminUser" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Username</label>
+          <input id="adminUser" type="text" autocomplete="username" placeholder="Enter username" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface focus:outline-none focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="adminPass" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Password</label>
+          <input id="adminPass" type="password" autocomplete="current-password" placeholder="Enter password" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface focus:outline-none focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20">
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="closeLoginModal()" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button id="loginBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="checkLogin()" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Sheet</span>
+          </button>
+        </div>
+      </form>
     </div>
   </div>
-</div>
 
-<div class="field">
-  <label>Swatch Name</label>
-  <input id="swatchName" placeholder="Example: Black Coffee">
-</div>
+  <script>
+    /* -------------------------
+       Configuration (Preserved from coloro v1)
+       ------------------------- */
+    const SHEET_ID = '1jGFnDTAKKexeODhLQ8zNbEw_iaz48xy5o0jB2GzTCLk';
+    const SHEET_NAME = 'All Season';
+    const SHEET_EDIT_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit?usp=sharing`;
 
-<div class="field">
-  <label>Article</label>
-  <input id="article" placeholder="Example: MW410v9">
-</div>
+    /* -------------------------
+       State + DOM refs
+       ------------------------- */
+    let excelData = [];
+    let lastRawResponseHash = null;
+    let isLoaded = false;
+    let loadError = false;
 
-<div class="field">
-  <label>Component</label>
-  <select id="component">
-    <option value="">Select Component</option>
-    <option>Upper</option>
-    <option>Vamp</option>
-    <option>Quarter</option>
-    <option>Eyestay</option>
-    <option>Tongue</option>
-    <option>Logo</option>
-    <option>Midsole</option>
-    <option>Outsole</option>
-    <option>Foxing</option>
-    <option>Webbing</option>
-    <option>Other</option>
-  </select>
-</div>
+    const mainContainer = document.getElementById('mainContainer');
+    const welcomeHeading = document.getElementById('welcomeHeading');
+    const quickSuggestions = document.getElementById('quickSuggestions');
+    const resultsSection = document.getElementById('resultsSection');
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+    const searchHero = document.getElementById('searchHero');
+    const listEl = document.getElementById('colorList');
+    const tableBody = document.getElementById('tableBody');
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearSearch');
+    const seasonFilter = document.getElementById('seasonFilter');
+    const resultCount = document.getElementById('resultCount');
+    const copyToast = document.getElementById('copyToast');
+    const copyToastText = document.getElementById('copyToastText');
+    const loginModal = document.getElementById('loginModal');
+    const loginModalCard = document.getElementById('loginModalCard');
+    const loginForm = document.getElementById('loginForm');
+    const adminUser = document.getElementById('adminUser');
+    const adminPass = document.getElementById('adminPass');
+    const loginBtn = document.getElementById('loginBtn');
+    const lastUpdatedEl = document.getElementById('lastUpdated');
+    const liveDot = document.getElementById('liveDot');
 
-<button class="primary save" onclick="saveSwatch()">
-  + SAVE SWATCH TO LIBRARY
-</button>
+    const seasonDropdown = document.getElementById('seasonDropdown');
+    const seasonMenuBtn = document.getElementById('seasonMenuBtn');
+    const seasonMenuLabel = document.getElementById('seasonMenuLabel');
+    const seasonMenuChevron = document.getElementById('seasonMenuChevron');
+    const seasonMenu = document.getElementById('seasonMenu');
 
-<div class="note">
-  <b>Important:</b> Kamera HP menghasilkan estimasi warna RGB/HEX.
-  Hasil dipengaruhi pencahayaan, white balance, exposure,
-  dan pantulan material. Untuk validasi COLORO atau ΔE
-  diperlukan pengukuran dengan alat terkalibrasi.
-</div>
+    let toastTimer = null;
+    let toastHideTimer = null;
+    let showAllMode = false;
+    let isResultsVisible = false;
+    let seasonMenuOpen = false;
+    let seasonHideTimer = null;
+    let previousSearchValue = '';
+    let deletionDebounceTimer = null;
+    const DEBOUNCE_MS = 450;
 
-</section>
+    /* -------------------------
+       Helpers
+       ------------------------- */
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"'`=\/]/g, function(s) {
+        return ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+          '/': '&#x2F;',
+          '`': '&#x60;',
+          '=': '&#x3D;'
+        })[s];
+      });
+    }
 
-<aside class="card">
+    function normalizeCode(s) {
+      return String(s || '').toLowerCase().replace(/[\s\-_]/g, '');
+    }
 
-<h2>Swatch Library</h2>
-<p class="sub">Your saved footwear color collection.</p>
+    function normalizeText(s) {
+      return String(s || '').toLowerCase().trim();
+    }
 
-<div class="controls">
-  <button class="primary" onclick="exportCSV()">Export CSV</button>
-  <button class="danger" onclick="clearAll()">Clear All</button>
-</div>
+    function tokenize(s) {
+      return normalizeText(s).split(/\s+/).filter(Boolean);
+    }
 
-<div id="swatches" class="swatches"></div>
+    function simpleHash(s) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h.toString(16);
+    }
 
-<p id="empty" class="sub" style="text-align:center;padding:25px">
-  No swatches saved yet.
-</p>
+    /* -------------------------
+       Coloro (Hue 000-160, Lightness 00-99, Chroma 00-99) -> sRGB Hex
+       ------------------------- */
+    function coloroToHex(code) {
+      const digits = String(code || '').replace(/\D/g, '');
+      if (digits.length !== 7) return null;
+      const H = parseInt(digits.slice(0, 3), 10);
+      const Lc = parseInt(digits.slice(3, 5), 10);
+      const Cc = parseInt(digits.slice(5, 7), 10);
+      if (Number.isNaN(H) || Number.isNaN(Lc) || Number.isNaN(Cc)) return null;
 
-</aside>
+      const hDeg = ((H % 160) + 160) % 160 * 2.25;
+      const L = Math.min(100, Math.max(0, Lc * 1.01 + (Lc > 0 && Lc < 99 ? 1.5 : 0)));
+      const C = Cc === 0 ? 0 : Cc * 1.35;
 
-</main>
+      function lchToLinearRgb(l, c, h) {
+        const hr = (h * Math.PI) / 180;
+        const a = c * Math.cos(hr);
+        const b = c * Math.sin(hr);
+        const fy = (l + 16) / 116;
+        const fx = a / 500 + fy;
+        const fz = fy - b / 200;
+        const invF = (t) => (t > 6 / 29 ? t * t * t : 3 * (6 / 29) * (6 / 29) * (t - 4 / 29));
+        const x = 0.95047 * invF(fx);
+        const y = 1.00000 * invF(fy);
+        const z = 1.08883 * invF(fz);
+        return [
+          3.2404542 * x - 1.5371385 * y - 0.4985314 * z,
+          -0.9692660 * x + 1.8760108 * y + 0.0415560 * z,
+          0.0556434 * x - 0.2040259 * y + 1.0572252 * z
+        ];
+      }
 
-<script>
+      const inGamut = (rgb) => rgb.every((v) => v >= -1e-4 && v <= 1.0001);
+      let rgb = lchToLinearRgb(L, C, hDeg);
+      if (!inGamut(rgb)) {
+        let lo = 0;
+        let hi = C;
+        for (let i = 0; i < 18; i++) {
+          const mid = (lo + hi) / 2;
+          if (inGamut(lchToLinearRgb(L, mid, hDeg))) lo = mid;
+          else hi = mid;
+        }
+        rgb = lchToLinearRgb(L, lo, hDeg);
+      }
 
-const video = document.getElementById("video");
+      const toSrgbByte = (v) => {
+        const cl = Math.max(0, Math.min(1, v));
+        const g = cl <= 0.0031308 ? 12.92 * cl : 1.055 * Math.pow(cl, 1 / 2.4) - 0.055;
+        return Math.round(g * 255).toString(16).padStart(2, '0').toUpperCase();
+      };
 
-let stream = null;
-let facing = "environment";
+      return '#' + toSrgbByte(rgb[0]) + toSrgbByte(rgb[1]) + toSrgbByte(rgb[2]);
+    }
 
-let currentColor = {
-  r:217,g:222,b:232,hex:"#D9DEE8"
-};
+    function setLastUpdated(date = new Date()) {
+      const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      lastUpdatedEl.textContent = `PWI2 Dev COLORO Index · Tap or click any Coloro row to copy its code · Last updated: ${timeStr}`;
+    }
 
-let library = JSON.parse(
-  localStorage.getItem("footwearColors") || "[]"
-);
+    /* -------------------------
+       Google Sheet loader (Preserved from coloro v1)
+       ------------------------- */
+    function loadGoogleSheetOnce() {
+      const query = encodeURIComponent('SELECT A,B,C,D');
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}&tq=${query}&tqx=responseHandler:handleData&t=${Date.now()}`;
 
-function toHex(v) {
-  return v.toString(16).padStart(2,"0").toUpperCase();
-}
+      const prev = document.getElementById('gviz-loader');
+      if (prev) prev.remove();
 
-function setColor(r,g,b) {
+      const script = document.createElement('script');
+      script.id = 'gviz-loader';
+      script.src = url;
+      script.onerror = () => {
+        loadError = true;
+        liveDot.classList.remove('bg-accent');
+        liveDot.classList.add('bg-dark-error');
+        resultCount.querySelector('span').textContent = 'Offline';
+        lastUpdatedEl.textContent = 'PWI2 Dev COLORO Index · Failed to load database';
+        if (isResultsVisible) {
+          renderErrorState();
+        }
+      };
+      document.body.appendChild(script);
+    }
 
-  currentColor = {
-    r,g,b,
-    hex:"#"+toHex(r)+toHex(g)+toHex(b)
-  };
+    function handleData(response) {
+      try {
+        loadError = false;
+        isLoaded = true;
+        liveDot.classList.remove('bg-dark-error');
+        liveDot.classList.add('bg-accent');
 
-  document.getElementById("hex").textContent =
-    currentColor.hex;
+        const rows = (response && response.table && response.table.rows) ? response.table.rows : [];
+        const raw = rows.map(r => (r.c || []).map(c => (c && c.v) ? String(c.v) : '').join('|')).join('||');
+        const rawHash = simpleHash(raw);
 
-  document.getElementById("rgb").textContent =
-    `RGB ${r}, ${g}, ${b}`;
+        if (rawHash === lastRawResponseHash) {
+          setLastUpdated(new Date());
+          return;
+        }
+        lastRawResponseHash = rawHash;
 
-  document.getElementById("chip").style.background =
-    currentColor.hex;
-}
+        excelData = [];
+        const seasonCounters = {};
+        rows.forEach(row => {
+          const name = (row.c && row.c[0] && row.c[0].v != null) ? String(row.c[0].v) : '-';
+          const code = (row.c && row.c[1] && row.c[1].v != null) ? String(row.c[1].v) : '-';
+          const season = (row.c && row.c[2] && row.c[2].v != null) ? String(row.c[2].v) : '-';
+          const status = (row.c && row.c[3] && row.c[3].v != null) ? String(row.c[3].v) : '';
+          const seasonKey = season.trim().toLowerCase();
+          if (!seasonCounters[seasonKey]) seasonCounters[seasonKey] = 1;
+          else seasonCounters[seasonKey]++;
+          excelData.push({ no: seasonCounters[seasonKey], name, code, season, status });
+        });
 
-async function startCamera() {
+        generateSeason();
+        renderQuickSuggestions();
+        updateBrowseButtonLabel();
+        setLastUpdated(new Date());
+        applyFilter(isResultsVisible || showAllMode);
+      } catch (err) {
+        console.error('handleData error', err);
+      }
+    }
 
-  try {
+    /* -------------------------
+       Season dropdown (Dynamic from Google Sheet)
+       ------------------------- */
+    function generateSeason() {
+      const seasons = [...new Set(excelData.map(i => i.season))].filter(s => s && s !== '-').sort();
+      const currentSelected = seasonFilter.value;
 
-    stopCamera();
+      const options = [{ value: '', label: 'All Seasons' }].concat(
+        seasons.map(s => ({ value: s, label: s }))
+      );
 
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio:false,
-      video:{
-        facingMode:{ideal:facing},
-        width:{ideal:1280},
-        height:{ideal:960}
+      seasonMenu.innerHTML = options.map(opt => {
+        const active = opt.value === currentSelected;
+        const btnClass = active
+          ? 'text-dark-primary bg-dark-surface-container hover:bg-dark-surface-container-high'
+          : 'text-dark-on-surface hover:bg-dark-surface-container';
+        const checkClass = active ? '' : 'opacity-0';
+        return `
+          <button type="button" role="option" aria-selected="${active}" data-season="${escapeHtml(opt.value)}" data-label="${escapeHtml(opt.label)}" class="w-full flex items-center justify-between px-gutter-md py-gutter-xs rounded-lg font-label text-label-md ${btnClass} transition-colors duration-state-change text-left">
+            <span class="truncate">${escapeHtml(opt.label)}</span>
+            <span class="material-symbols-outlined text-body-md shrink-0 ${checkClass}" aria-hidden="true">check</span>
+          </button>
+        `;
+      }).join('');
+
+      if (currentSelected && !seasons.includes(currentSelected)) {
+        seasonFilter.value = '';
+        seasonMenuLabel.textContent = 'All Seasons';
+      }
+
+      seasonMenu.querySelectorAll('[role="option"]').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const val = opt.dataset.season || '';
+          const label = opt.dataset.label || 'All Seasons';
+          seasonFilter.value = val;
+          seasonMenuLabel.textContent = label;
+          seasonMenu.querySelectorAll('[role="option"]').forEach((item) => {
+            const active = item === opt;
+            item.setAttribute('aria-selected', String(active));
+            item.classList.toggle('text-dark-primary', active);
+            item.classList.toggle('bg-dark-surface-container', active);
+            item.classList.toggle('text-dark-on-surface', !active);
+            const checkIcon = item.querySelector('.material-symbols-outlined');
+            if (checkIcon) checkIcon.classList.toggle('opacity-0', !active);
+          });
+          setSeasonMenuOpen(false);
+          applyFilter(Boolean(val));
+        });
+      });
+    }
+
+    function setSeasonMenuOpen(open) {
+      if (open === seasonMenuOpen) return;
+      seasonMenuOpen = open;
+      seasonMenuBtn.setAttribute('aria-expanded', String(open));
+      seasonMenuChevron.classList.toggle('rotate-180', open);
+      if (seasonHideTimer) clearTimeout(seasonHideTimer);
+      if (open) {
+        seasonMenu.hidden = false;
+        requestAnimationFrame(() => {
+          seasonMenu.classList.remove('opacity-0', '-translate-y-1');
+          seasonMenu.classList.add('opacity-100', 'translate-y-0');
+        });
+      } else {
+        seasonMenu.classList.add('opacity-0', '-translate-y-1');
+        seasonMenu.classList.remove('opacity-100', 'translate-y-0');
+        seasonHideTimer = setTimeout(() => { seasonMenu.hidden = true; }, 180);
+      }
+    }
+
+    seasonMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSeasonMenuOpen(!seasonMenuOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (seasonMenuOpen && !seasonDropdown.contains(e.target)) {
+        setSeasonMenuOpen(false);
       }
     });
 
-    video.srcObject = stream;
-    await video.play();
-
-    document.getElementById("status").textContent =
-      "Camera active - Ready to scan";
-
-  } catch(e) {
-
-    alert(
-      "Tidak bisa mengakses kamera. Pastikan browser menggunakan HTTPS dan izin kamera aktif."
-    );
-
-  }
-}
-
-function stopCamera() {
-  if(stream) {
-    stream.getTracks().forEach(t=>t.stop());
-    stream=null;
-  }
-}
-
-async function switchCamera() {
-  facing = facing==="environment" ? "user" : "environment";
-  await startCamera();
-}
-
-function sampleImage(source,sx,sy,sw,sh) {
-
-  const canvas=document.createElement("canvas");
-  canvas.width=60;
-  canvas.height=60;
-
-  const ctx=canvas.getContext("2d",{willReadFrequently:true});
-
-  ctx.drawImage(source,sx,sy,sw,sh,0,0,60,60);
-
-  const pixels=ctx.getImageData(0,0,60,60).data;
-
-  let r=0,g=0,b=0,count=0;
-
-  for(let i=0;i<pixels.length;i+=4) {
-
-    if(pixels[i+3]<200) continue;
-
-    const brightness =
-      (pixels[i]+pixels[i+1]+pixels[i+2])/3;
-
-    if(brightness<8 || brightness>247) continue;
-
-    r+=pixels[i];
-    g+=pixels[i+1];
-    b+=pixels[i+2];
-    count++;
-
-  }
-
-  if(!count) return;
-
-  setColor(
-    Math.round(r/count),
-    Math.round(g/count),
-    Math.round(b/count)
-  );
-
-}
-
-function scanColor() {
-
-  if(!video.videoWidth) {
-    alert("Aktifkan kamera terlebih dahulu.");
-    return;
-  }
-
-  const w=video.videoWidth;
-  const h=video.videoHeight;
-
-  const size=Math.min(w,h)*0.18;
-
-  sampleImage(
-    video,
-    (w-size)/2,
-    (h-size)/2,
-    size,
-    size
-  );
-
-  document.getElementById("status").textContent =
-    "Color successfully scanned.";
-
-}
-
-document.getElementById("photo").onchange=function(e){
-
-  const file=e.target.files[0];
-  if(!file)return;
-
-  const img=new Image();
-  const url=URL.createObjectURL(file);
-
-  img.onload=function(){
-
-    const size=Math.min(img.width,img.height)*0.18;
-
-    sampleImage(
-      img,
-      (img.width-size)/2,
-      (img.height-size)/2,
-      size,
-      size
-    );
-
-    document.getElementById("status").textContent =
-      "Color extracted from uploaded photo.";
-
-    URL.revokeObjectURL(url);
-  };
-
-  img.src=url;
-  e.target.value="";
-
-};
-
-function copyHex() {
-  navigator.clipboard.writeText(currentColor.hex);
-}
-
-function copyRGB() {
-  const value=`RGB(${currentColor.r},${currentColor.g},${currentColor.b})`;
-  navigator.clipboard.writeText(value);
-}
-
-function saveSwatch() {
-
-  const item={
-    ...currentColor,
-    name:document.getElementById("swatchName").value,
-    article:document.getElementById("article").value,
-    component:document.getElementById("component").value,
-    date:new Date().toLocaleString()
-  };
-
-  library.unshift(item);
-
-  localStorage.setItem(
-    "footwearColors",
-    JSON.stringify(library)
-  );
-
-  renderLibrary();
-
-  document.getElementById("swatchName").value="";
-
-}
-
-function renderLibrary() {
-
-  const container=document.getElementById("swatches");
-
-  container.innerHTML="";
-
-  document.getElementById("empty").style.display =
-    library.length ? "none" : "block";
-
-  library.forEach((item,index)=>{
-
-    const card=document.createElement("div");
-    card.className="swatch";
-
-    const color=document.createElement("div");
-    color.className="swatch-color";
-    color.style.background=item.hex;
-
-    const body=document.createElement("div");
-    body.className="swatch-body";
-
-    const name=document.createElement("div");
-    name.className="swatch-name";
-    name.textContent=item.name || "Unnamed";
-
-    const code=document.createElement("div");
-    code.className="swatch-code";
-    code.textContent=item.hex;
-
-    const meta=document.createElement("div");
-    meta.className="swatch-meta";
-    meta.textContent=[item.article,item.component].filter(Boolean).join(" • ");
-
-    const del=document.createElement("button");
-    del.className="danger";
-    del.textContent="Delete";
-
-    del.onclick=()=>{
-      library.splice(index,1);
-      localStorage.setItem("footwearColors",JSON.stringify(library));
-      renderLibrary();
-    };
-
-    body.append(name,code,meta,del);
-    card.append(color,body);
-    container.append(card);
-
-  });
-
-}
-
-function exportCSV() {
-
-  if(!library.length) {
-    alert("No data to export.");
-    return;
-  }
-
-  const headers=[
-    "Name","Article","Component","HEX",
-    "R","G","B","Date"
-  ];
-
-  const rows=library.map(s=>[
-    s.name,s.article,s.component,s.hex,
-    s.r,s.g,s.b,s.date
-  ]);
-
-  const csv=[
-    headers,
-    ...rows
-  ].map(row=>row.map(v=>
-    '"'+String(v??"").replace(/"/g,'""')+'"'
-  ).join(",")).join("\n");
-
-  const blob=new Blob(["\uFEFF"+csv],{
-    type:"text/csv;charset=utf-8"
-  });
-
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-
-  a.href=url;
-  a.download="Footwear_Color_Library.csv";
-  a.click();
-
-  URL.revokeObjectURL(url);
-
-}
-
-function clearAll() {
-
-  if(!confirm("Delete all saved swatches?"))return;
-
-  library=[];
-
-  localStorage.removeItem("footwearColors");
-
-  renderLibrary();
-
-}
-
-setColor(217,222,232);
-renderLibrary();
-
-window.addEventListener("pagehide",stopCamera);
-
-</script>
-
+    /* -------------------------
+       Quick Suggestions
+       ------------------------- */
+    function renderQuickSuggestions() {
+      const picks = excelData.slice(0, 3);
+      if (picks.length === 0) {
+        quickSuggestions.innerHTML = '';
+        return;
+      }
+      quickSuggestions.innerHTML = picks.map(item => {
+        const hex = coloroToHex(item.code);
+        const swatchBox = hex
+          ? `<span class="w-5 h-5 rounded-[5px] border border-white/20 shadow-sm shrink-0 group-hover:scale-110 transition-transform duration-state-change ease-state-change" style="background-color: ${hex};" aria-hidden="true"></span>`
+          : `<span class="material-symbols-outlined text-title-md text-dark-primary group-hover:scale-110 transition-transform duration-state-change ease-state-change shrink-0" aria-hidden="true">palette</span>`;
+        return `
+          <button type="button" data-quick-term="${escapeHtml(item.name)}" class="quick-pick group w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-md hover:bg-dark-surface-container md:hover:translate-x-1 active:scale-[0.99] text-left transition-transform transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm md:gap-gutter-md min-w-0">
+              ${swatchBox}
+              <span data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-dark-on-surface truncate">${escapeHtml(item.name)}</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant group-hover:text-dark-primary transition-colors duration-state-change ease-state-change tabular-nums shrink-0 ml-gutter-sm">${escapeHtml(item.season)} · #${item.no} · ${escapeHtml(item.code)}</span>
+          </button>
+        `;
+      }).join('');
+
+      quickSuggestions.querySelectorAll('.quick-pick').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quickSearch(btn.getAttribute('data-quick-term') || '');
+        });
+      });
+    }
+
+    function updateBrowseButtonLabel() {
+      const countText = isLoaded ? ` ${excelData.length}` : '';
+      toggleAllBtn.querySelector('span:last-child').textContent = showAllMode ? 'Hide results' : `Browse all${countText}`;
+    }
+
+    /* -------------------------
+       Toast & Copy
+       ------------------------- */
+    function showToast(code) {
+      copyToastText.textContent = `Copied ${code}`;
+      if (toastHideTimer) clearTimeout(toastHideTimer);
+      copyToast.hidden = false;
+      requestAnimationFrame(() => {
+        copyToast.classList.remove('opacity-0', 'translate-y-2');
+        copyToast.classList.add('opacity-100', 'translate-y-0');
+      });
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copyToast.classList.add('opacity-0', 'translate-y-2');
+        copyToast.classList.remove('opacity-100', 'translate-y-0');
+        toastHideTimer = setTimeout(() => { copyToast.hidden = true; }, 200);
+      }, 1400);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyCode(code, el) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => fallbackCopy(code));
+      } else {
+        fallbackCopy(code);
+      }
+      if (el) {
+        const pill = el.querySelector('[data-code-pill]');
+        if (pill && !pill.dataset.copying) {
+          pill.dataset.copying = '1';
+          const orig = pill.textContent;
+          pill.textContent = 'Copied!';
+          pill.classList.remove('text-dark-primary', 'bg-dark-surface-container');
+          pill.classList.add('text-dark-on-secondary-container', 'bg-dark-secondary-container', 'scale-105');
+          setTimeout(() => {
+            pill.textContent = orig;
+            pill.classList.add('text-dark-primary', 'bg-dark-surface-container');
+            pill.classList.remove('text-dark-on-secondary-container', 'bg-dark-secondary-container', 'scale-105');
+            delete pill.dataset.copying;
+          }, 900);
+        }
+      }
+      showToast(code);
+    }
+
+    /* -------------------------
+       Results layout transition & rendering
+       ------------------------- */
+    function setResultsVisible(visible) {
+      if (visible === isResultsVisible) return;
+      isResultsVisible = visible;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const beforeTop = searchHero.getBoundingClientRect().top;
+
+      resultsSection.hidden = !visible;
+      quickSuggestions.hidden = visible;
+      welcomeHeading.hidden = visible;
+
+      if (visible) {
+        mainContainer.classList.remove('justify-center');
+        mainContainer.classList.add('justify-start');
+        resultsSection.classList.remove('animate-fade-slide');
+        void resultsSection.offsetWidth;
+        resultsSection.classList.add('animate-fade-slide');
+      } else {
+        mainContainer.classList.add('justify-center');
+        mainContainer.classList.remove('justify-start');
+        quickSuggestions.classList.remove('animate-fade-slide');
+        void quickSuggestions.offsetWidth;
+        quickSuggestions.classList.add('animate-fade-slide');
+      }
+
+      if (!reduceMotion) {
+        const afterTop = searchHero.getBoundingClientRect().top;
+        const deltaY = beforeTop - afterTop;
+        if (Math.abs(deltaY) > 1) {
+          searchHero.style.transition = 'none';
+          searchHero.style.transform = `translateY(${deltaY}px)`;
+          void searchHero.offsetHeight;
+          searchHero.style.transition = 'transform 340ms cubic-bezier(0.2, 0, 0, 1)';
+          searchHero.style.transform = 'translateY(0)';
+        }
+      }
+    }
+
+    function renderErrorState() {
+      listEl.innerHTML = `
+        <div class="animate-fade-slide bg-dark-surface-container-lowest rounded-lg p-gutter-xl text-center">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-error mb-gutter-xs">Failed to load database</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Check your connection and try refreshing.</p>
+        </div>
+      `;
+      tableBody.innerHTML = `
+        <tr class="animate-fade-slide">
+          <td colspan="6" class="px-gutter-lg py-gutter-xl text-center">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-dark-error mb-gutter-xs">Failed to load database</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Check your connection and try refreshing.</p>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderResults(items) {
+      if (loadError) {
+        renderErrorState();
+        return;
+      }
+
+      if (!isLoaded) {
+        resultCount.querySelector('span').textContent = 'Loading...';
+        listEl.innerHTML = `
+          <div class="animate-fade-slide bg-dark-surface-container-lowest rounded-lg p-gutter-xl text-center">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Loading database...</p>
+          </div>
+        `;
+        tableBody.innerHTML = `
+          <tr class="animate-fade-slide">
+            <td colspan="6" class="px-gutter-lg py-gutter-xl text-center font-body text-body-md text-dark-on-surface-variant">Loading database...</td>
+          </tr>
+        `;
+        return;
+      }
+
+      resultCount.querySelector('span').textContent = `${items.length} ${items.length === 1 ? 'color' : 'colors'}`;
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="animate-fade-slide bg-dark-surface-container-lowest rounded-lg p-gutter-xl text-center">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface mb-gutter-xs">Data not found</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Try another Coloro name or code.</p>
+          </div>
+        `;
+        tableBody.innerHTML = `
+          <tr class="animate-fade-slide">
+            <td colspan="6" class="px-gutter-lg py-gutter-xl text-center">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface mb-gutter-xs">Data not found</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Try another Coloro name or code.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map((item, idx) => {
+        const borrowerText = item.status ? `Borrowed · ${escapeHtml(item.status)}` : 'Available in studio';
+        const borrowerClass = item.status ? 'text-dark-tertiary' : 'text-dark-on-surface-variant';
+        const safeCode = escapeHtml(item.code);
+        const hex = coloroToHex(item.code);
+        const swatchStyle = hex ? `background-color: ${hex};` : 'background-color: #282A31;';
+        return `
+          <div
+            role="button"
+            tabindex="0"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            data-copy-code="${safeCode}"
+            style="animation-delay: ${Math.min(idx * 24, 190)}ms;"
+            class="result-row group animate-fade-slide bg-dark-surface-container-lowest rounded-lg p-gutter-lg hover:bg-dark-surface-container active:scale-[0.985] transition-transform transition-colors duration-state-change ease-state-change cursor-pointer flex items-center justify-between gap-gutter-md"
+          >
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="w-9 h-9 rounded-sm border border-white/15 shadow-sm shrink-0" style="${swatchStyle}" aria-hidden="true"></span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-gutter-xs mb-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-secondary-container bg-dark-secondary-container px-2 py-0.5 rounded-full shrink-0">${escapeHtml(item.season)}</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant shrink-0 tabular-nums">#${item.no}</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">${escapeHtml(item.name)}</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm ${borrowerClass} truncate">${borrowerText}</p>
+              </div>
+            </div>
+            <div class="shrink-0">
+              <span data-code-pill data-design-text-token="mono-md" class="inline-block font-mono text-mono-md text-dark-primary bg-dark-surface-container group-hover:bg-dark-primary group-hover:text-dark-on-primary group-hover:scale-105 px-gutter-sm py-gutter-xs rounded-sm tabular-nums transition-transform transition-colors duration-state-change ease-state-change">${safeCode}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      tableBody.innerHTML = items.map((item, idx) => {
+        const borrowerText = item.status ? escapeHtml(item.status) : '-';
+        const borrowerClass = item.status ? 'text-dark-tertiary font-medium' : 'text-dark-on-surface-variant';
+        const safeCode = escapeHtml(item.code);
+        const hex = coloroToHex(item.code);
+        const swatchStyle = hex ? `background-color: ${hex};` : 'background-color: #282A31;';
+        return `
+          <tr
+            data-copy-code="${safeCode}"
+            style="animation-delay: ${Math.min(idx * 28, 220)}ms;"
+            class="result-row group animate-fade-slide hover:bg-dark-surface-container-low active:scale-[0.995] transition-transform transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <td class="px-gutter-xl py-gutter-lg">
+              <span data-design-text-token="label-lg" class="inline-block font-label text-label-lg text-dark-on-secondary-container bg-dark-secondary-container px-gutter-md py-gutter-xs rounded-full">${escapeHtml(item.season)}</span>
+            </td>
+            <td class="px-gutter-lg py-gutter-lg font-mono text-headline-md text-dark-on-surface-variant tabular-nums">#${item.no}</td>
+            <td class="px-gutter-lg py-gutter-lg">
+              <span class="block w-8 h-8 rounded-sm border border-white/15 shadow-sm" style="${swatchStyle}" aria-hidden="true"></span>
+            </td>
+            <td class="px-gutter-lg py-gutter-lg font-headline text-headline-lg text-dark-on-surface">${escapeHtml(item.name)}</td>
+            <td class="px-gutter-lg py-gutter-lg">
+              <span data-code-pill data-design-text-token="headline-md" class="inline-block font-mono text-headline-md text-dark-primary bg-dark-surface-container group-hover:bg-dark-primary group-hover:text-dark-on-primary group-hover:scale-105 px-gutter-md py-gutter-xs rounded-sm tabular-nums transition-transform transition-colors duration-state-change ease-state-change">${safeCode}</span>
+            </td>
+            <td class="px-gutter-xl py-gutter-lg font-body text-body-lg ${borrowerClass}">${borrowerText}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.result-row').forEach(row => {
+        const code = row.getAttribute('data-copy-code') || '';
+        row.addEventListener('click', () => copyCode(code, row));
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            copyCode(code, row);
+          }
+        });
+      });
+
+    }
+
+    /* -------------------------
+       Search & Filter (Tokenized + Code-normalized from coloro v1)
+       ------------------------- */
+    function applyFilter(forceShow = false) {
+      const rawQuery = searchInput.value.trim();
+      const queryTokens = tokenize(rawQuery);
+      const queryNormCode = normalizeCode(rawQuery);
+      const seasonSelected = seasonFilter.value;
+
+      clearBtn.hidden = rawQuery.length === 0;
+
+      if (!rawQuery && !seasonSelected && !showAllMode && !forceShow) {
+        setResultsVisible(false);
+        if (isLoaded) {
+          resultCount.querySelector('span').textContent = `${excelData.length} ${excelData.length === 1 ? 'color' : 'colors'}`;
+        }
+        return;
+      }
+
+      const filtered = excelData.filter(item => {
+        const nameTokens = tokenize(item.name);
+        const codeNorm = normalizeCode(item.code);
+        const seasonNorm = normalizeText(item.season);
+        const seasonMatch = seasonSelected === '' || seasonNorm === normalizeText(seasonSelected);
+
+        const nameMatch = queryTokens.length > 0
+          ? queryTokens.every(qt => nameTokens.some(nt => nt.includes(qt)))
+          : false;
+
+        const codeMatch = Boolean(queryNormCode && codeNorm.includes(queryNormCode));
+        const noQueryButSeason = !rawQuery && seasonSelected !== '';
+        const noQueryBrowseAll = !rawQuery && seasonSelected === '' && (showAllMode || forceShow);
+
+        return (nameMatch || codeMatch || noQueryButSeason || noQueryBrowseAll) && seasonMatch;
+      });
+
+      renderResults(filtered);
+      setResultsVisible(true);
+    }
+
+    function quickSearch(term) {
+      searchInput.value = term;
+      previousSearchValue = term;
+      applyFilter(true);
+    }
+
+    function toggleAllResults() {
+      showAllMode = !showAllMode;
+      updateBrowseButtonLabel();
+      toggleAllBtn.classList.toggle('bg-dark-primary', showAllMode);
+      toggleAllBtn.classList.toggle('text-dark-on-primary', showAllMode);
+      toggleAllBtn.classList.toggle('bg-dark-surface-container', !showAllMode);
+      toggleAllBtn.classList.toggle('text-dark-on-surface-variant', !showAllMode);
+      applyFilter(showAllMode);
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      const current = e.target.value;
+      clearBtn.hidden = current.length === 0;
+
+      if (current.length < previousSearchValue.length) {
+        if (deletionDebounceTimer) clearTimeout(deletionDebounceTimer);
+        deletionDebounceTimer = setTimeout(() => {
+          loadGoogleSheetOnce();
+          deletionDebounceTimer = null;
+        }, DEBOUNCE_MS);
+      }
+
+      previousSearchValue = current;
+      applyFilter(false);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      previousSearchValue = '';
+      showAllMode = false;
+      updateBrowseButtonLabel();
+      toggleAllBtn.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+      toggleAllBtn.classList.add('bg-dark-surface-container', 'text-dark-on-surface-variant');
+      loadGoogleSheetOnce();
+      applyFilter(false);
+      searchInput.focus();
+    });
+
+    /* -------------------------
+       Admin modal (Auth + Google Sheet redirect preserved from coloro v1)
+       ------------------------- */
+    function openLoginModal() {
+      loginModal.hidden = false;
+      requestAnimationFrame(() => {
+        loginModal.classList.remove('opacity-0');
+        loginModal.classList.add('opacity-100');
+        loginModalCard.classList.remove('opacity-0', 'translate-y-2', 'scale-95');
+        loginModalCard.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+      });
+      setTimeout(() => adminUser.focus(), 160);
+    }
+
+    function closeLoginModal() {
+      loginModal.classList.add('opacity-0');
+      loginModal.classList.remove('opacity-100');
+      loginModalCard.classList.add('opacity-0', 'translate-y-2', 'scale-95');
+      loginModalCard.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
+      setTimeout(() => {
+        loginModal.hidden = true;
+        adminUser.value = '';
+        adminPass.value = '';
+        loginBtn.disabled = false;
+        loginBtn.querySelector('span').textContent = 'Open Sheet';
+      }, 200);
+    }
+
+    function checkLogin() {
+      const user = adminUser.value.trim();
+      const pass = adminPass.value.trim();
+
+      if (user === 'development' && pass === 'admin') {
+        loginBtn.disabled = true;
+        loginBtn.querySelector('span').textContent = 'Opening...';
+        setTimeout(() => {
+          window.open(SHEET_EDIT_URL, '_blank');
+          closeLoginModal();
+        }, 420);
+      } else {
+        loginModalCard.animate([
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(-8px)' },
+          { transform: 'translateX(8px)' },
+          { transform: 'translateX(0)' }
+        ], { duration: 360, easing: 'cubic-bezier(.2,.9,.3,1)' });
+        loginBtn.querySelector('span').textContent = 'Invalid';
+        setTimeout(() => {
+          loginBtn.querySelector('span').textContent = 'Open Sheet';
+        }, 900);
+      }
+    }
+
+    adminUser.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (adminUser.value.trim() && !adminPass.value.trim()) {
+          adminPass.focus();
+        } else {
+          checkLogin();
+        }
+      }
+    });
+
+    adminPass.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        checkLogin();
+      }
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      checkLogin();
+    });
+
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) closeLoginModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'k' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+      if (e.key === 'Escape') {
+        if (seasonMenuOpen) {
+          setSeasonMenuOpen(false);
+          seasonMenuBtn.focus();
+        } else if (!loginModal.hidden) {
+          closeLoginModal();
+        }
+      }
+    });
+
+    /* -------------------------
+       Initial load
+       ------------------------- */
+    window.addEventListener('load', () => {
+      loadGoogleSheetOnce();
+    });
+
+    /* -------------------------
+       Magnetic Dot Matrix on blank canvas
+       ------------------------- */
+    (() => {
+      const canvas = document.getElementById('dotMatrixCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let spacing = 36;
+      let radius = 150;
+      let maxPush = 14;
+      let dots = [];
+      let pointer = { x: -9999, y: -9999, active: false };
+      let rafId = null;
+
+      function buildGrid() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const isMobile = width < 768;
+        spacing = isMobile ? 32 : 36;
+        radius = isMobile ? 120 : 150;
+        maxPush = isMobile ? 12 : 14;
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        dots = [];
+        const offsetX = (width % spacing) / 2;
+        const offsetY = (height % spacing) / 2;
+        for (let y = offsetY; y <= height; y += spacing) {
+          for (let x = offsetX; x <= width; x += spacing) {
+            dots.push({ ox: x, oy: y, x, y });
+          }
+        }
+        draw();
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          const disp = Math.hypot(d.x - d.ox, d.y - d.oy);
+          const t = Math.min(1, disp / maxPush);
+          const dotSize = 1.35 + t * 1.35;
+          const r = Math.round(143 + (186 - 143) * t);
+          const g = Math.round(144 + (195 - 144) * t);
+          const b = Math.round(154 + (255 - 154) * t);
+          const a = 0.18 + t * 0.62;
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, dotSize, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function tick() {
+        let moving = false;
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          let tx = d.ox;
+          let ty = d.oy;
+
+          if (pointer.active) {
+            const dx = d.ox - pointer.x;
+            const dy = d.oy - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 0 && dist < radius) {
+              const force = (1 - dist / radius);
+              const eased = force * force;
+              tx += (dx / dist) * eased * maxPush;
+              ty += (dy / dist) * eased * maxPush;
+            }
+          }
+
+          d.x += (tx - d.x) * 0.16;
+          d.y += (ty - d.y) * 0.16;
+
+          if (Math.abs(tx - d.x) > 0.05 || Math.abs(ty - d.y) > 0.05) {
+            moving = true;
+          }
+        }
+
+        draw();
+        if (moving || pointer.active) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function startTick() {
+        if (!rafId && !reduceMotion) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      buildGrid();
+      window.addEventListener('resize', buildGrid);
+
+      if (!reduceMotion) {
+        document.addEventListener('pointermove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+          startTick();
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', () => {
+          pointer.active = false;
+          startTick();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
